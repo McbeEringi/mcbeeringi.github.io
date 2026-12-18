@@ -26,7 +26,7 @@
 	<div id="cme"></div>
 
 	<script type="module">
-		import { EditorView, keymap, showPanel, setup } from "https://mcbeeringi.github.io/cm/index.mjs";
+		import { EditorView, keymap, showPanel, setup, touchPanel } from "https://mcbeeringi.github.io/cm/index.mjs";
 		import { xml } from 'https://mcbeeringi.github.io/cm/xml.mjs';
 		(async()=>{
 			const panel=document.createElement('div'),
@@ -56,7 +56,8 @@
 						]),
 						xml(),
 						EditorView.updateListener.of(oninput),
-						showPanel.of((_=>({top:true,dom:panel})))
+						showPanel.of((_=>({top:true,dom:panel}))),
+						touchPanel()
 					],
 					parent:cme
 				});

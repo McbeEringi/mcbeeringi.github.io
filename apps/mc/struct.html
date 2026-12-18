@@ -18,13 +18,12 @@
 	<div id="cmw"></div>
 	<div id="panel">
 		<input type="file" class="zab" id="inp"><br>
-		<button class="zab bgca" id="sbtn">Search</button>
 	</div>
 	<canvas id="c"></canvas>
 
 
 	<script type="module">
-		import { EditorView, keymap, showPanel, setup, openSearchPanel} from "https://mcbeeringi.github.io/cm/index.mjs";
+		import { EditorView, keymap, showPanel, setup, touchPanel} from "https://mcbeeringi.github.io/cm/index.mjs";
 		import { javascript } from 'https://mcbeeringi.github.io/cm/javascript.mjs';
 		import { dl } from 'https://mcbeeringi.github.io/petit/zip.mjs';
 		import { nbt_write } from 'https://mcbeeringi.github.io/petit/nbt.mjs';// https://gist.github.com/tryashtar/87ad9654305e5df686acab05cc4b6205
@@ -38,7 +37,8 @@
 				setup,
 				javascript(),
 				showPanel.of(_=>({dom:panel})),
-				EditorView.updateListener.of(e=>e.docChanged&&save())
+				EditorView.updateListener.of(e=>e.docChanged&&save()),
+				touchPanel()
 			],
 			parent:cmw
 		});
@@ -110,7 +110,6 @@
 		self.c2b=w=>mapcol.reduce((a,x,i)=>(i=w.reduce((b,y,j)=>b+Math.abs(y-x[1][j]),0),i<a.x&&(a.x=i,a.a=x[0]),a),{x:1/0,a:'air'}).a
 
 
-		sbtn.onclick=_=>openSearchPanel(cm);
 		setInterval(save,20000);
 		inp.onchange=async _=>(
 			_=Object.assign(new Image(),{src:URL.createObjectURL(inp.files[0])}),
